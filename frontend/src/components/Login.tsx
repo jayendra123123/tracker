@@ -66,8 +66,8 @@ export default function Login({ onLogin }: Props) {
   }
 
   function useDemoAccount() {
-    setEmail("operator@example.com");
-    setPassword("");
+    setEmail("operator@eyerov.com");
+    setPassword("Eyerov123!");
     setError("");
     passwordRef.current?.focus();
   }
@@ -131,7 +131,7 @@ export default function Login({ onLogin }: Props) {
               id="email"
               type="email"
               autoComplete="username"
-              placeholder="operator@example.com"
+              placeholder="operator@eyerov.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
