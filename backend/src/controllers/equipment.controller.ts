@@ -32,6 +32,7 @@ export async function addEquipment(
       status
     });
 
+    req.app.get("io").emit("equipment:created", equipment);
     res.status(201).json(equipment);
   } catch (error) {
     next(error);
@@ -75,6 +76,7 @@ export async function updateEquipment(
       return;
     }
 
+    req.app.get("io").emit("equipment:updated", equipment);
     res.status(200).json(equipment);
   } catch (error) {
     next(error);
@@ -101,6 +103,7 @@ export async function deleteEquipment(
       return;
     }
 
+    req.app.get("io").emit("equipment:deleted", { id });
     res.status(204).send();
   } catch (error) {
     next(error);
